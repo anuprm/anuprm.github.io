@@ -49,7 +49,7 @@
       email: "anup.maurya@zohomail.in", // live: Email node + copy button + one-click mailto
       linkedin: "https://www.linkedin.com/in/anup-m-75aa56222", // live: in/anup-m-75aa56222
       github: "https://github.com/anuprm",
-      website: "https://anuprm.github.io/", // live user site: Website node + `open website`
+      website: "",                    // intentionally empty: no self-link Website node; canonical/OG/JSON-LD stay in <head>
       resumeUrl: "",                  // optional full URL or relative ./resume.pdf
       projects: {
         pentestkb:   { name: "PentestKB",   url: "https://anuprm.github.io/pentest-kb/",          repo: "" },
@@ -3022,7 +3022,7 @@ ranked   = <span class="tok-f">prioritize</span>(findings, exploit_ctx, identity
     ────────────────────────────────────────────────────────────── */
     const CONFIG = Object.assign({
       name: "Anup Maurya", handle: "ANUP//MAURYA", role: "Security Lead", location: "IST · UTC+05:30",
-      email: "anup.maurya@zohomail.in", linkedin: "https://www.linkedin.com/in/anup-m-75aa56222", github: "https://github.com/anuprm", website: "https://anuprm.github.io/", resumeUrl: "", projects: {}
+      email: "anup.maurya@zohomail.in", linkedin: "https://www.linkedin.com/in/anup-m-75aa56222", github: "https://github.com/anuprm", website: "", resumeUrl: "", projects: {}
     }, window.PORTFOLIO_CONFIG || {});
     CONFIG.projects = Object.assign({
       pentestkb:   { name: "PentestKB",   url: "https://anuprm.github.io/pentest-kb/",          repo: "" },
@@ -4697,7 +4697,7 @@ ranked   = <span class="tok-f">prioritize</span>(findings, exploit_ctx, identity
     const COMPLETIONS = [
       "help", "whoami", "id", "hostname", "pwd", "ls", "cat readme.md", "date", "uname", "history", "clear", "exit",
       "skills", "ai-security", "projects", "open ", "open pentestkb", "open cheatsheets", "open cyberblogs",
-      "open linkedin", "open github", "open email", "open website", "open projects", "open contact",
+      "open linkedin", "open github", "open email", "open projects", "open contact",
       "certs", "lab", "research", "contact", "links", "brief",
       "morph", "morph sphere", "morph knot", "morph galaxy", "morph brain", "morph cube", "morph dna", "morph wave", "morph stars", "morph auto",
       "theme", "theme red", "theme acid", "theme cyan", "theme amber",
@@ -4760,7 +4760,7 @@ ranked   = <span class="tok-f">prioritize</span>(findings, exploit_ctx, identity
         `  skills           Core domains (tip: goto arsenal for all ${TOTAL_SKILLS} tools)`,
         "  ai-security      Prompt injection, RAG security & model abuse",
         "  projects         Open source project: PentestKB · Cheatsheets · CyberBlogs",
-        "  open <target>    pentestkb | cheatsheets | cyberblogs | linkedin | github | email | website",
+        "  open <target>    pentestkb | cheatsheets | cyberblogs | linkedin | github | email",
         "  certs            Held offensive credentials",
         "  lab              Isolated Windows Active Directory lab",
         "  research         Authorized bug bounty & practice platforms",
@@ -4936,7 +4936,7 @@ ranked   = <span class="tok-f">prioritize</span>(findings, exploit_ctx, identity
         }
         const secAliases = { home: "top", top: "top", capabilities: "capabilities", skills: "arsenal", arsenal: "arsenal", projects: "projects", oss: "projects", approach: "approach", loop: "approach", certs: "credentials", credentials: "credentials", contact: "contact", hire: "contact" };
         if (secAliases[arg]) return { text: `opening #${secAliases[arg]}…`, kind: "muted", action: secAliases[arg] };
-        return { text: `open: unknown target '${arg}'\nTargets: pentestkb · cheatsheets · cyberblogs · linkedin · github · email · website · projects · contact`, kind: "err" };
+        return { text: `open: unknown target '${arg}'\nTargets: pentestkb · cheatsheets · cyberblogs · linkedin · github · email · projects · contact`, kind: "err" };
       }
       if (head === "echo") return { text: input.trim().slice(4).trim() || " " };
       if (head === "cat") return { text: `cat: ${rest || "missing operand"}: no such file (try 'ls' or 'cat readme.md')`, kind: "err" };
